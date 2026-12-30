@@ -1,0 +1,25 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: fire-backend
+spec:
+  replicas: 2
+  selector:
+    matchLabels:
+      app: fire-backend
+  template:
+    metadata:
+      labels:
+        app: fire-backend
+    spec:
+      containers:
+      - name: backend
+        image: your-registry/fire-ai-backend:v1.0.0
+        ports:
+        - containerPort: 8000
+        env:
+        - name: DASHSCOPE_API_KEY
+          valueFrom:
+            secretKeyRef:
+              name: api-secrets
+              key: dashscope-key

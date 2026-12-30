@@ -1,0 +1,12 @@
+apiVersion: v1
+kind: Service
+metadata:
+  name: fire-backend-service
+spec:
+  selector:
+    app: fire-backend
+  ports:
+    - protocol: TCP
+      port: 80          # 集群内部暴露的端口
+      targetPort: 8000  # 对应容器内部 FastAPI 运行的端口
+  type: ClusterIP       # 内部服务，如需外网访问可配合 Ingress，或改成 NodePort
